@@ -1,0 +1,174 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff5f5; /* Light pink background */
+    color: #4a4a4a;
+    overflow-x: hidden;
+}
+
+/* Floating Elements Container */
+.background-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-item {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.6;
+    animation: floatUp 10s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive; /* Cursive font */
+    font-size: 4rem;
+    color: #d6336c; /* Deep pink */
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.cta-btn {
+    padding: 12px 30px;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+}
+
+/* Typing Cursor */
+.cursor {
+    display: inline-block;
+    width: 3px;
+    background-color: #333;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Gallery Section */
+.gallery-section {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #fff0f3;
+}
+
+.section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #d6336c;
+    margin-bottom: 50px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.card {
+    background: white;
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Message Section */
+.message-section {
+    padding: 100px 20px;
+    display: flex;
+    justify-content: center;
+    background-color: #fff5f5;
+}
+
+.message-box {
+    background: white;
+    padding: 40px;
+    max-width: 700px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(214, 51, 108, 0.15);
+    text-align: center;
+    border: 2px solid #ffd1dc;
+}
+
+.message-box h2 {
+    color: #d6336c;
+    margin-bottom: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+}
+
+.message-box p {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.signature {
+    margin-top: 30px;
+    font-weight: bold;
+    color: #d6336c;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .title { font-size: 2.5rem; }
+    .gallery-grid { grid-template-columns: 1fr; }
+}
